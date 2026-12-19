@@ -1,399 +1,223 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TagTube Studio - Video SEO Tools</title>
-
+<title>TagTube Studio</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#0f0f17;
- color:white;
- font-family:Arial,sans-serif;
-}
-button,input,select{font:inherit}
-
-/* OPENING INTRO */
-#darkIntro{
- position:fixed;
- inset:0;
- z-index:99999;
- background:#11101b;
- display:flex;
- align-items:center;
- justify-content:center;
- transition:opacity .6s ease;
-}
-#darkIntro.hide{
- opacity:0;
- pointer-events:none;
-}
-.intro-logo{
- display:flex;
- align-items:center;
- gap:16px;
- padding:15px;
-}
-.intro-icon{
- width:85px;
- height:85px;
- border-radius:23px;
- background:linear-gradient(110deg,#8500ff,#ff168c);
- display:flex;
- align-items:center;
- justify-content:center;
-}
-.intro-icon span{
- width:0;
- height:0;
- border-top:21px solid transparent;
- border-bottom:21px solid transparent;
- border-left:32px solid #11101b;
- margin-left:7px;
-}
-.intro-name{
- color:#f7f5ff;
- font-size:34px;
- font-weight:900;
-}
-.intro-sub{
- color:#b8b6c5;
- font-size:15px;
- letter-spacing:8px;
- margin-top:5px;
-}
-
-/* MAIN WEBSITE */
-header{
- background:#191725;
- padding:18px;
- border-bottom:1px solid #373047;
- display:flex;
- align-items:center;
- gap:12px;
-}
-.brand-icon{
- width:43px;
- height:43px;
- border-radius:12px;
- background:linear-gradient(110deg,#8500ff,#ff168c);
- display:flex;
- align-items:center;
- justify-content:center;
- color:#11101b;
- font-size:23px;
- font-weight:bold;
-}
-header h2{
- margin:0;
- font-size:21px;
-}
-header small{
- color:#b5a9ca;
-}
-main{
- max-width:850px;
- margin:25px auto;
- padding:15px;
-}
-.panel{
- background:#1b1928;
- border:1px solid #393248;
- border-radius:15px;
- padding:20px;
- margin-bottom:18px;
-}
-h3{margin-top:0}
-label{
- display:block;
- color:#d4cde2;
- margin:15px 0 7px;
-}
-input,select{
- width:100%;
- padding:14px;
- border-radius:9px;
- border:1px solid #514763;
- background:#292536;
- color:white;
- font-size:16px;
-}
-button{
- border:0;
- border-radius:9px;
- padding:12px 16px;
- font-weight:bold;
- cursor:pointer;
-}
-.generate,.copyall{
- background:linear-gradient(100deg,#8500ff,#e400a8);
- color:white;
- width:100%;
- margin-top:18px;
-}
-.copy{
- background:#393248;
- color:white;
- margin-top:10px;
-}
-.result{
- background:#242131;
- border:1px solid #393248;
- padding:15px;
- border-radius:10px;
- margin-top:13px;
- overflow-wrap:anywhere;
-}
-.result h4{
- color:#d68cff;
- margin:0 0 10px;
-}
-.result p{
- white-space:pre-wrap;
- line-height:1.6;
- margin:0;
-}
-footer{
- text-align:center;
- color:#9990aa;
- padding:20px;
- font-size:13px;
-}
-@media(max-width:420px){
- .intro-icon{width:68px;height:68px}
- .intro-name{font-size:25px}
- .intro-sub{font-size:12px;letter-spacing:6px}
-}
+body{margin:0;background:#100e19;color:#f7f4ff;font-family:Arial,sans-serif}
+header{padding:22px 16px;background:#191526;border-bottom:1px solid #342944}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}
+.logo span{color:#d65bff}
+.sub{font-size:12px;color:#aaa1b9;margin-top:5px}
+.container{max-width:950px;margin:auto;padding:18px}
+.welcome{padding:22px;border-radius:18px;background:linear-gradient(130deg,#33204c,#711c70);margin-bottom:20px}
+.welcome h1{font-size:25px;margin:0 0 8px}
+.welcome p{color:#eee0f8;font-size:14px;line-height:1.5}
+.panel,.tool{background:#1b1727;border:1px solid #342a45;border-radius:16px;padding:17px;margin-bottom:16px}
+h2{font-size:18px;margin:0 0 15px}
+label{display:block;color:#c9bfd8;font-size:13px;margin:13px 0 7px}
+input,select{width:100%;padding:14px;border-radius:10px;border:1px solid #493957;background:#100e19;color:white;font-size:15px;outline:none}
+button{border:0;border-radius:10px;padding:12px 15px;font-weight:bold;cursor:pointer}
+.generate{width:100%;margin-top:18px;background:linear-gradient(100deg,#933bdf,#e34caa);color:white;font-size:16px;padding:15px}
+.copy{background:#38274b;color:#f5dfff;font-size:12px;padding:9px 12px}
+.copyall{width:100%;background:#d64ac0;color:white;margin:5px 0 18px;padding:14px}
+.results{display:none}
+.tool-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.tool-head h3{font-size:15px;margin:0}
+.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#110f1b;border:1px solid #30263d;border-radius:10px;padding:13px;color:#e7dfee;font-size:14px;line-height:1.6;min-height:45px}
+.tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tool-card{background:#211a30;border:1px solid #49345e;padding:17px;border-radius:14px}
+.tool-card b{display:block;margin-bottom:7px}
+.tool-card small{color:#b7a9c5}
+footer{text-align:center;color:#8e849c;font-size:12px;padding:25px}
+@media(max-width:550px){.tools-grid{grid-template-columns:1fr}.welcome h1{font-size:22px}}
 </style>
 </head>
-
 <body>
 
-<!-- APP OPENING LOGO -->
-<div id="darkIntro">
- <div class="intro-logo">
-  <div class="intro-icon"><span></span></div>
-  <div>
-   <div class="intro-name">DARKTUBE</div>
-   <div class="intro-sub">STUDIO</div>
-  </div>
- </div>
-</div>
-
-<!-- WEBSITE HEADER -->
 <header>
- <div class="brand-icon">▶</div>
- <div>
-  <h2>TagTube Studio</h2>
-  <small>Video Tags • Hashtags • SEO Tools</small>
- </div>
+  <div class="logo">TagTube <span>Studio</span></div>
+  <div class="sub">FREE VIDEO SEO TOOLKIT</div>
 </header>
 
-<main>
+<main class="container">
 
-<div class="panel">
- <h3>🎬 Video SEO Generator</h3>
+<section class="welcome">
+  <h1>Grow Your Video Ideas 🚀</h1>
+  <p>Create video titles, hashtags, tags, keywords, descriptions and thumbnail text in seconds.</p>
+</section>
 
- <label>Enter Your Video Topic</label>
- <input id="topic" placeholder="Example: Funny Dog Comedy">
+<section class="panel">
+  <h2>🎬 Create Your Video SEO</h2>
 
- <label>Video Type</label>
- <select id="type">
-  <option value="Shorts">YouTube Shorts</option>
-  <option value="Long Video">Long Video</option>
- </select>
+  <label for="topic">Enter Your Video Topic</label>
+  <input id="topic" placeholder="Example: Funny animal story">
 
- <label>Select Language</label>
- <select id="lang">
-  <option value="English">English</option>
-  <option value="Hindi">Hindi</option>
-  <option value="Hinglish">Hinglish</option>
- </select>
+  <label for="type">Video Type</label>
+  <select id="type">
+    <option value="Shorts">YouTube Shorts</option>
+    <option value="Long Video">Long Video</option>
+  </select>
 
- <button class="generate" onclick="generate()">
-  🚀 Generate SEO
- </button>
-</div>
+  <label for="language">Choose Language</label>
+  <select id="language">
+    <option value="English">English</option>
+    <option value="Hindi">Hindi</option>
+    <option value="Hinglish">Hinglish</option>
+  </select>
 
-<div class="panel" id="results" style="display:none">
- <h3>📊 Your SEO Results</h3>
- <div id="output"></div>
- <button class="copyall" onclick="copyAll()">
-  📋 Copy All
- </button>
-</div>
+  <button class="generate" onclick="generateSEO()">✨ Generate SEO</button>
+</section>
+
+<section class="panel">
+  <h2>⚡ Your SEO Tools</h2>
+  <div class="tools-grid">
+    <div class="tool-card"><b>🏷️ Tags Generator</b><small>Generate relevant video tags.</small></div>
+    <div class="tool-card"><b>#️⃣ Hashtag Generator</b><small>Create hashtags for your topic.</small></div>
+    <div class="tool-card"><b>🔍 Keywords Generator</b><small>Find useful keyword ideas.</small></div>
+    <div class="tool-card"><b>✍️ Title Generator</b><small>Create different title ideas.</small></div>
+    <div class="tool-card"><b>📝 Description Generator</b><small>Prepare a video description.</small></div>
+    <div class="tool-card"><b>🖼️ Thumbnail Text</b><small>Get short thumbnail text ideas.</small></div>
+  </div>
+</section>
+
+<section class="panel results" id="results">
+  <h2>✨ Your Generated Results</h2>
+  <button class="copyall" onclick="copyAll()">📋 Copy All Results</button>
+
+  <div class="tool">
+    <div class="tool-head"><h3>✍️ Title Ideas</h3><button class="copy" onclick="copyText('titles')">Copy</button></div>
+    <div class="output" id="titles"></div>
+  </div>
+
+  <div class="tool">
+    <div class="tool-head"><h3>#️⃣ Hashtags</h3><button class="copy" onclick="copyText('hashtags')">Copy</button></div>
+    <div class="output" id="hashtags"></div>
+  </div>
+
+  <div class="tool">
+    <div class="tool-head"><h3>🏷️ Video Tags</h3><button class="copy" onclick="copyText('tags')">Copy</button></div>
+    <div class="output" id="tags"></div>
+  </div>
+
+  <div class="tool">
+    <div class="tool-head"><h3>🔍 Keywords</h3><button class="copy" onclick="copyText('keywords')">Copy</button></div>
+    <div class="output" id="keywords"></div>
+  </div>
+
+  <div class="tool">
+    <div class="tool-head"><h3>📝 Description</h3><button class="copy" onclick="copyText('description')">Copy</button></div>
+    <div class="output" id="description"></div>
+  </div>
+
+  <div class="tool">
+    <div class="tool-head"><h3>🖼️ Thumbnail Text</h3><button class="copy" onclick="copyText('thumbnail')">Copy</button></div>
+    <div class="output" id="thumbnail"></div>
+  </div>
+</section>
 
 </main>
 
 <footer>
- TagTube Studio • Free Video SEO Tools
+  TagTube Studio · Free SEO Idea Generator<br>
+  Not affiliated with YouTube. Results are suggestions, not live trend data.
 </footer>
 
 <script>
-let generatedData=[];
-
-/* INTRO TIMER */
-window.addEventListener("load",function(){
- setTimeout(function(){
-  const intro=document.getElementById("darkIntro");
-  if(intro){
-   intro.classList.add("hide");
-   setTimeout(function(){intro.remove()},600);
-  }
- },2500);
-});
-
-/* GENERATE SEO */
-function generate(){
+function generateSEO(){
  const topic=document.getElementById("topic").value.trim();
  const type=document.getElementById("type").value;
- const lang=document.getElementById("lang").value;
+ const lang=document.getElementById("language").value;
 
- if(!topic){
-  alert("Please enter your video topic!");
-  return;
- }
+ if(!topic){alert("Please enter your video topic first.");return;}
 
- const clean=topic.replace(/[^\p{L}\p{N}\s]/gu,"").trim();
- const words=clean.split(/\s+/).filter(Boolean);
- const hashtagWords=words.join("");
-
- let titles=[];
+ const clean=topic.replace(/[<>]/g,"").trim();
+ const short=type==="Shorts";
+ let titles,description,thumbnail;
 
  if(lang==="Hindi"){
   titles=[
-   topic+" का मजेदार वीडियो 😂",
-   "देखिए "+topic+" का शानदार वीडियो!",
-   topic+" देखकर आप हँस पड़ेंगे!",
-   "आज का सबसे मजेदार "+topic,
-   topic+" | जरूर देखें!"
+   clean+" की मजेदार कहानी 😍",
+   "आपने ऐसा वीडियो पहले नहीं देखा होगा! "+clean,
+   clean+" | जरूर देखें ❤️",
+   "कमाल का वीडियो! "+clean
   ];
+  description="देखिए "+clean+" से जुड़ा यह "+(short?"शॉर्ट वीडियो":"वीडियो")+"।\nवीडियो पसंद आए तो Like, Share और Subscribe करें!\n\n#"+clean.replace(/\s+/g,"");
+  thumbnail=["ये जरूर देखो!","कमाल हो गया!","आगे क्या हुआ?"];
  }else if(lang==="Hinglish"){
   titles=[
-   topic+" Ka Zabardast Video 😂",
-   "Ye "+topic+" Dekhkar Hasoge!",
-   "Must Watch "+topic+" Video!",
-   "Best "+topic+" Moments 🔥",
-   topic+" | Full Masti!"
+   clean+" – Amazing Video 🔥",
+   "Ye Video Miss Mat Karna! "+clean,
+   clean+" Ki Zabardast Story",
+   "Must Watch! "+clean
   ];
+  description="Enjoy this video about "+clean+"!\nVideo pasand aaye to Like, Share aur Subscribe karein.\n\n#"+clean.replace(/\s+/g,"");
+  thumbnail=["Must Watch!","Kya Baat Hai!","Amazing!"];
  }else{
   titles=[
-   "Best "+topic+" Video You Must Watch!",
-   "Funny "+topic+" Moments 😂",
-   "Top "+topic+" Video",
-   "Watch This Amazing "+topic+"!",
-   "The Best of "+topic+" 🔥"
+   "Amazing "+clean+" You Must Watch!",
+   "The Best "+clean+" Video",
+   clean+" – Don't Miss This!",
+   "Unbelievable "+clean+" 🔥"
   ];
+  description="Welcome to this video about "+clean+"!\nWatch till the end and share your thoughts in the comments.\nLike, share and subscribe for more videos!\n\n#"+clean.replace(/\s+/g,"");
+  thumbnail=["Watch Now!","Amazing!","Don't Miss!"];
  }
 
- const hashtags=[
-  "#"+hashtagWords,
-  "#"+type.replace(/\s/g,""),
-  "#YouTube",
-  "#Entertainment",
-  "#Video"
- ];
+ const words=clean.toLowerCase().split(/\s+/).filter(Boolean);
+ const tags=[clean,clean+" video",clean+" shorts","best "+clean,"new "+clean,"viral "+clean,"trending "+clean,"funny "+clean];
+ const hashtags=["#"+clean.replace(/[^a-zA-Z0-9]/g,""),"#Shorts","#Trending","#ViralVideo","#"+(short?"YouTubeShorts":"Video")];
+ const keywords=[clean,clean+" video",clean+" shorts","best "+clean,"new "+clean,"how to "+clean,"latest "+clean,"popular "+clean];
 
- const tagList=[...new Set([
-  ...words,
-  clean,
-  clean+" video",
-  clean+" shorts",
-  "youtube video",
-  "viral video",
-  "trending video",
-  "entertainment"
- ].map(x=>x.toLowerCase()))];
-
- const keywords=[
-  clean,
-  clean+" video",
-  clean+" shorts",
-  "best "+clean,
-  clean+" in "+lang.toLowerCase()
- ];
-
- let description;
-
- if(lang==="Hindi"){
-  description="देखिए "+topic+" का यह शानदार वीडियो!\nवीडियो पसंद आए तो Like, Share और Subscribe जरूर करें।\n\n"+hashtags.join(" ");
- }else if(lang==="Hinglish"){
-  description="Dekho "+topic+" ka zabardast video!\nVideo pasand aaye to Like, Share aur Subscribe karo.\n\n"+hashtags.join(" ");
- }else{
-  description="Watch this amazing video about "+topic+"!\nLike, Share and Subscribe for more videos.\n\n"+hashtags.join(" ");
- }
-
- const thumbnail=lang==="Hindi"
-  ?"इसे जरूर देखें!"
-  :lang==="Hinglish"
-  ?"Must Dekho!"
-  :"Must Watch!";
-
- generatedData=[
-  ["TITLE IDEAS",titles.join("\n")],
-  ["HASHTAGS",hashtags.join(" ")],
-  ["YOUTUBE TAGS",tagList.join(", ")],
-  ["KEYWORDS",keywords.join(", ")],
-  ["DESCRIPTION",description],
-  ["THUMBNAIL TEXT",thumbnail]
- ];
-
- const output=document.getElementById("output");
- output.innerHTML="";
-
- generatedData.forEach(function(item){
-  const box=document.createElement("div");
-  box.className="result";
-
-  const heading=document.createElement("h4");
-  heading.textContent=item[0];
-
-  const para=document.createElement("p");
-  para.textContent=item[1];
-
-  const btn=document.createElement("button");
-  btn.className="copy";
-  btn.textContent="📋 Copy";
-  btn.onclick=function(){copyText(item[1])};
-
-  box.append(heading,para,btn);
-  output.appendChild(box);
- });
-
+ document.getElementById("titles").textContent=titles.join("\n");
+ document.getElementById("hashtags").textContent=hashtags.join(" ");
+ document.getElementById("tags").textContent=tags.join(", ");
+ document.getElementById("keywords").textContent=keywords.join(", ");
+ document.getElementById("description").textContent=description;
+ document.getElementById("thumbnail").textContent=thumbnail.join("\n");
  document.getElementById("results").style.display="block";
+ document.getElementById("results").scrollIntoView({behavior:"smooth"});
 }
 
-function copyText(text){
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(text)
-   .then(()=>alert("Copied successfully!"))
-   .catch(()=>fallbackCopy(text));
- }else{
-  fallbackCopy(text);
- }
-}
-
-function fallbackCopy(text){
- const area=document.createElement("textarea");
- area.value=text;
- document.body.appendChild(area);
- area.select();
- document.execCommand("copy");
- area.remove();
- alert("Copied!");
+function copyText(id){
+ const value=document.getElementById(id).textContent;
+ copyValue(value);
 }
 
 function copyAll(){
- const all=generatedData.map(function(item){
-  return item[0]+"\n"+item[1];
- }).join("\n\n");
+ const ids=["titles","hashtags","tags","keywords","description","thumbnail"];
+ const names=["TITLE IDEAS","HASHTAGS","VIDEO TAGS","KEYWORDS","DESCRIPTION","THUMBNAIL TEXT"];
+ const all=ids.map((id,i)=>names[i]+"\n"+document.getElementById(id).textContent).join("\n\n");
+ copyValue(all);
+}
 
- copyText(all);
+function copyValue(value){
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(value).then(()=>alert("Copied successfully!")).catch(()=>fallbackCopy(value));
+ }else{
+  fallbackCopy(value);
+ }
+}
+
+function fallbackCopy(value){
+ const area=document.createElement("textarea");
+ area.value=value;
+ area.style.position="fixed";
+ area.style.opacity="0";
+ document.body.appendChild(area);
+ area.select();
+ try{
+  document.execCommand("copy");
+  alert("Copied successfully!");
+ }catch(e){
+  alert("Copy failed. Please select and copy the text manually.");
+ }
+ area.remove();
 }
 </script>
-
 </body>
 </html>
 
