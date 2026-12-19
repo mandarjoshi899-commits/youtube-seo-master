@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube SEO Master</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101426;color:white;font-family:Arial;padding:18px}
+.container{max-width:650px;margin:auto}
+h1{text-align:center;color:#b9a5ff}
+p{text-align:center;color:#ccc}
+textarea,input,select{width:100%;padding:14px;margin:10px 0;border:1px solid #555;border-radius:10px;background:#202942;color:white;font-size:16px}
+button{padding:13px;border:0;border-radius:9px;background:#7655ed;color:white;font-size:16px;font-weight:bold;margin:5px;cursor:pointer}
+.card{background:#202942;padding:15px;border-radius:12px;margin:15px 0;overflow-wrap:anywhere}
+.card h3{color:#b9a5ff}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🚀 YouTube SEO Master</h1>
+<p>Free YouTube Title, Tags, Hashtags & Keywords Generator</p>
+
+<input id="topic" placeholder="Apne video ka topic likho">
+<select id="lang">
+<option value="hi">Hindi</option>
+<option value="en">English</option>
+<option value="mix">Hinglish</option>
+</select>
+<button onclick="generate()">Generate SEO</button>
+
+<div id="results"></div>
+</div>
+
+<script>
+function generate(){
+let topic=document.getElementById("topic").value.trim();
+let lang=document.getElementById("lang").value;
+if(!topic){alert("Pehle video topic likho!");return;}
+
+let words=topic.split(/\s+/);
+let clean=topic.replace(/[^\p{L}\p{N}\s]/gu,"").trim();
+let tags=[clean,...words,clean+" video",clean+" shorts",clean+" Hindi","best "+clean,clean+" 2026"];
+let hashtags=["#"+words.join("").replace(/[^\p{L}\p{N}]/gu,""),"#YouTubeShorts","#Shorts","#Trending","#"+(lang==="hi"?"Hindi":"Video"),"#"+words[0]];
+let keywords=[clean,clean+" video",clean+" shorts",clean+" Hindi",clean+" new video",...words];
+let titles=[
+clean+" | शानदार वीडियो",
+"देखिए "+clean+" 😍",
+clean+" की पूरी जानकारी",
+"आपने ऐसा पहले नहीं देखा होगा! "+clean,
+clean+" | Must Watch"
+];
+let description="इस वीडियो में हम "+clean+" के बारे में जानेंगे।\n\nवीडियो पसंद आए तो Like, Share और Subscribe करें!\n\n"+hashtags.join(" ");
+
+let data=[
+["SEO Titles",titles.join("\n\n")],
+["YouTube Tags",tags.join(", ")],
+["Hashtags",hashtags.join(" ")],
+["Keywords",keywords.join(", ")],
+["Description",description],
+["Thumbnail Text",[clean,"देखना न भूलें!","Must Watch"].join("\n")]
+];
+
+document.getElementById("results").innerHTML=data.map((item,i)=>
+`<div class="card"><h3>${item[0]}</h3><pre style="white-space:pre-wrap;font-family:Arial">${item[1].replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</pre><button onclick="copyText(${i})">Copy</button></div>`
+).join("")+`<button onclick="copyAll()">Copy All</button>`;
+window.generatedData=data;
+}
+function copyText(i){
+navigator.clipboard.writeText(window.generatedData[i][1]).then(()=>alert("Copied!"));
+}
+function copyAll(){
+navigator.clipboard.writeText(window.generatedData.map(x=>x[0]+"\n"+x[1]).join("\n\n")).then(()=>alert("All copied!"));
+}
+</script>
+</body>
+</html>
