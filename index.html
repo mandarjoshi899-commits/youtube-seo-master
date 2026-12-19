@@ -4,220 +4,258 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TagTube Studio</title>
+<meta name="theme-color" content="#100d19">
+<title>TagTube Studio | Professional SEO Tools</title>
 <style>
+:root{--bg:#100d19;--panel:#1c1729;--line:#382b4b;--purple:#a34bea;--pink:#e34caa;--muted:#a99db8}
 *{box-sizing:border-box}
-body{margin:0;background:#100e19;color:#f7f4ff;font-family:Arial,sans-serif}
-header{padding:22px 16px;background:#191526;border-bottom:1px solid #342944}
-.logo{font-size:25px;font-weight:900;letter-spacing:1px}
-.logo span{color:#d65bff}
-.sub{font-size:12px;color:#aaa1b9;margin-top:5px}
-.container{max-width:950px;margin:auto;padding:18px}
-.welcome{padding:22px;border-radius:18px;background:linear-gradient(130deg,#33204c,#711c70);margin-bottom:20px}
-.welcome h1{font-size:25px;margin:0 0 8px}
-.welcome p{color:#eee0f8;font-size:14px;line-height:1.5}
-.panel,.tool{background:#1b1727;border:1px solid #342a45;border-radius:16px;padding:17px;margin-bottom:16px}
-h2{font-size:18px;margin:0 0 15px}
-label{display:block;color:#c9bfd8;font-size:13px;margin:13px 0 7px}
-input,select{width:100%;padding:14px;border-radius:10px;border:1px solid #493957;background:#100e19;color:white;font-size:15px;outline:none}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{background:#1b1628;border-bottom:1px solid var(--line);padding:18px 20px;position:sticky;top:0;z-index:5}
+.header-inner{max-width:1050px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:25px;font-weight:900}.logo span{color:#d45aff}
+.header-label{font-size:10px;color:#b5a7c5;letter-spacing:2px;margin-top:5px}
+.status{font-size:11px;color:#c9a6ff;background:#30213f;padding:8px 10px;border-radius:20px}
+main{max-width:1050px;margin:auto;padding:20px}
+.hero{background:linear-gradient(120deg,#42205e,#862875);padding:25px;border-radius:19px;margin-bottom:20px}
+.hero h1{font-size:27px;margin:0 0 9px}.hero p{font-size:14px;line-height:1.6;color:#eee;margin:0}
+.panel{background:var(--panel);border:1px solid var(--line);padding:19px;border-radius:16px;margin-bottom:18px}
+h2{font-size:19px;margin:0 0 16px}
+label{display:block;font-size:13px;color:#c9bfd7;margin:13px 0 7px}
+input,select,textarea{width:100%;padding:14px;border:1px solid #493858;border-radius:10px;background:#100d19;color:white;font-size:15px;outline:none}
+textarea{min-height:85px;resize:vertical}
 button{border:0;border-radius:10px;padding:12px 15px;font-weight:bold;cursor:pointer}
-.generate{width:100%;margin-top:18px;background:linear-gradient(100deg,#933bdf,#e34caa);color:white;font-size:16px;padding:15px}
-.copy{background:#38274b;color:#f5dfff;font-size:12px;padding:9px 12px}
-.copyall{width:100%;background:#d64ac0;color:white;margin:5px 0 18px;padding:14px}
+button:active{transform:scale(.98)}
+.primary{background:linear-gradient(100deg,var(--purple),var(--pink));color:white}
+.generate{width:100%;padding:16px;margin-top:18px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tool-card{padding:16px;background:#211a30;border:1px solid #49345e;border-radius:13px;min-height:90px}
+.tool-card b{display:block;margin-bottom:7px}.tool-card small{color:#b8acc6;line-height:1.4}
+.result{background:#171321;border:1px solid #392d47;padding:14px;border-radius:12px;margin-bottom:13px}
+.result-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.result-head h3{font-size:14px;margin:0}
+.output{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:14px;color:#e8dff0}
+.copy{background:#39274b;color:#fff;font-size:12px;padding:9px 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.actions button{flex:1;min-width:100px}
+.download{background:#294c79;color:white}
+.clear{background:#573044;color:white}
+.secondary{background:#382747;color:white}
 .results{display:none}
-.tool-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.tool-head h3{font-size:15px;margin:0}
-.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#110f1b;border:1px solid #30263d;border-radius:10px;padding:13px;color:#e7dfee;font-size:14px;line-height:1.6;min-height:45px}
-.tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tool-card{background:#211a30;border:1px solid #49345e;padding:17px;border-radius:14px}
-.tool-card b{display:block;margin-bottom:7px}
-.tool-card small{color:#b7a9c5}
-footer{text-align:center;color:#8e849c;font-size:12px;padding:25px}
-@media(max-width:550px){.tools-grid{grid-template-columns:1fr}.welcome h1{font-size:22px}}
+.history-item{background:#171321;padding:12px;border-radius:10px;margin:9px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.history-item span{font-size:13px;overflow-wrap:anywhere}
+.history-item button{background:#39274b;color:white;font-size:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{background:#30243d;color:white}
+.tabs button.active{background:#a044d4}
+.info{font-size:12px;color:var(--muted);line-height:1.6}
+footer{text-align:center;color:#91859d;padding:25px;font-size:12px;line-height:1.8}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#352442;color:white;padding:12px 18px;border-radius:10px;display:none;z-index:10;box-shadow:0 4px 20px #0008}
+@media(max-width:650px){main{padding:13px}.grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:23px}.panel{padding:15px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.logo{font-size:22px}}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">TagTube <span>Studio</span></div>
-  <div class="sub">FREE VIDEO SEO TOOLKIT</div>
+ <div class="header-inner">
+  <div><div class="logo">TagTube <span>Studio</span></div><div class="header-label">PROFESSIONAL VIDEO SEO STUDIO</div></div>
+  <div class="status">● FREE TOOL</div>
+ </div>
 </header>
 
-<main class="container">
-
-<section class="welcome">
-  <h1>Grow Your Video Ideas 🚀</h1>
-  <p>Create video titles, hashtags, tags, keywords, descriptions and thumbnail text in seconds.</p>
+<main>
+<section class="hero">
+ <h1>Make Your Videos Discoverable 🚀</h1>
+ <p>Generate titles, hashtags, tags, keywords, descriptions and thumbnail text from one simple topic.</p>
 </section>
 
 <section class="panel">
-  <h2>🎬 Create Your Video SEO</h2>
-
-  <label for="topic">Enter Your Video Topic</label>
-  <input id="topic" placeholder="Example: Funny animal story">
-
-  <label for="type">Video Type</label>
-  <select id="type">
-    <option value="Shorts">YouTube Shorts</option>
-    <option value="Long Video">Long Video</option>
-  </select>
-
-  <label for="language">Choose Language</label>
-  <select id="language">
-    <option value="English">English</option>
-    <option value="Hindi">Hindi</option>
-    <option value="Hinglish">Hinglish</option>
-  </select>
-
-  <button class="generate" onclick="generateSEO()">✨ Generate SEO</button>
+ <h2>🎬 Create SEO Content</h2>
+ <label for="topic">Your Video Topic</label>
+ <input id="topic" placeholder="Example: Funny horror story">
+ <label for="type">Video Format</label>
+ <select id="type"><option value="Shorts">YouTube Shorts</option><option value="Long Video">Long Video</option></select>
+ <label for="language">Content Language</label>
+ <select id="language"><option>English</option><option>Hindi</option><option>Hinglish</option></select>
+ <label for="style">Title Style</label>
+ <select id="style"><option value="mix">Mixed / Professional</option><option value="curiosity">Curiosity</option><option value="funny">Funny</option><option value="dramatic">Dramatic</option><option value="simple">Simple / Search Friendly</option></select>
+ <button class="primary generate" onclick="generateSEO()">✨ Generate Complete SEO</button>
+ <p class="info">Suggestions are generated from your topic. They are not live YouTube search-volume or trend data.</p>
 </section>
 
 <section class="panel">
-  <h2>⚡ Your SEO Tools</h2>
-  <div class="tools-grid">
-    <div class="tool-card"><b>🏷️ Tags Generator</b><small>Generate relevant video tags.</small></div>
-    <div class="tool-card"><b>#️⃣ Hashtag Generator</b><small>Create hashtags for your topic.</small></div>
-    <div class="tool-card"><b>🔍 Keywords Generator</b><small>Find useful keyword ideas.</small></div>
-    <div class="tool-card"><b>✍️ Title Generator</b><small>Create different title ideas.</small></div>
-    <div class="tool-card"><b>📝 Description Generator</b><small>Prepare a video description.</small></div>
-    <div class="tool-card"><b>🖼️ Thumbnail Text</b><small>Get short thumbnail text ideas.</small></div>
-  </div>
+ <h2>🧰 All SEO Tools</h2>
+ <div class="grid">
+  <div class="tool-card"><b>✍️ Title Generator</b><small>Five title ideas for your video.</small></div>
+  <div class="tool-card"><b>#️⃣ Hashtag Generator</b><small>Topic-related hashtag suggestions.</small></div>
+  <div class="tool-card"><b>🏷️ Tags Generator</b><small>Relevant video tag ideas.</small></div>
+  <div class="tool-card"><b>🔍 Keyword Ideas</b><small>Related keyword suggestions.</small></div>
+  <div class="tool-card"><b>📝 Description Writer</b><small>Ready-to-edit video description.</small></div>
+  <div class="tool-card"><b>🖼️ Thumbnail Text</b><small>Short attention-grabbing text ideas.</small></div>
+ </div>
 </section>
 
 <section class="panel results" id="results">
-  <h2>✨ Your Generated Results</h2>
-  <button class="copyall" onclick="copyAll()">📋 Copy All Results</button>
-
-  <div class="tool">
-    <div class="tool-head"><h3>✍️ Title Ideas</h3><button class="copy" onclick="copyText('titles')">Copy</button></div>
-    <div class="output" id="titles"></div>
-  </div>
-
-  <div class="tool">
-    <div class="tool-head"><h3>#️⃣ Hashtags</h3><button class="copy" onclick="copyText('hashtags')">Copy</button></div>
-    <div class="output" id="hashtags"></div>
-  </div>
-
-  <div class="tool">
-    <div class="tool-head"><h3>🏷️ Video Tags</h3><button class="copy" onclick="copyText('tags')">Copy</button></div>
-    <div class="output" id="tags"></div>
-  </div>
-
-  <div class="tool">
-    <div class="tool-head"><h3>🔍 Keywords</h3><button class="copy" onclick="copyText('keywords')">Copy</button></div>
-    <div class="output" id="keywords"></div>
-  </div>
-
-  <div class="tool">
-    <div class="tool-head"><h3>📝 Description</h3><button class="copy" onclick="copyText('description')">Copy</button></div>
-    <div class="output" id="description"></div>
-  </div>
-
-  <div class="tool">
-    <div class="tool-head"><h3>🖼️ Thumbnail Text</h3><button class="copy" onclick="copyText('thumbnail')">Copy</button></div>
-    <div class="output" id="thumbnail"></div>
-  </div>
+ <h2>✨ Generated SEO Results</h2>
+ <div class="actions">
+  <button class="primary" onclick="copyAll()">📋 Copy All</button>
+  <button class="download" onclick="downloadSEO()">⬇ Download TXT</button>
+  <button class="clear" onclick="clearResults()">✕ Clear Results</button>
+ </div>
+ <div id="resultList"></div>
 </section>
 
+<section class="panel">
+ <h2>🕘 SEO History</h2>
+ <p class="info">Recent results are stored in this browser on this device.</p>
+ <div id="history"></div>
+ <button class="clear" onclick="clearHistory()">Clear History</button>
+</section>
+
+<section class="panel">
+ <h2>ℹ️ About TagTube Studio</h2>
+ <p class="info">TagTube Studio is a free video SEO idea generator. It helps creators prepare titles, tags, keywords, hashtags, descriptions and thumbnail text. Always review suggestions before publishing.</p>
+</section>
 </main>
 
 <footer>
-  TagTube Studio · Free SEO Idea Generator<br>
-  Not affiliated with YouTube. Results are suggestions, not live trend data.
+ TagTube Studio · Free SEO Idea Generator<br>
+ Not affiliated with YouTube or Google.
 </footer>
+<div id="toast"></div>
 
 <script>
+let currentData={};
+const sections=[
+ ["titles","✍️ TITLE IDEAS"],
+ ["hashtags","#️⃣ HASHTAGS"],
+ ["tags","🏷️ VIDEO TAGS"],
+ ["keywords","🔍 KEYWORDS"],
+ ["description","📝 DESCRIPTION"],
+ ["thumbnail","🖼️ THUMBNAIL TEXT"]
+];
+
+function makeIdeas(topic,type,lang,style){
+ const isShort=type==="Shorts";
+ let titles;
+ if(lang==="Hindi"){
+  titles=[""+topic+" की शानदार कहानी","क्या आपने "+topic+" देखी?",""+topic+" का अनोखा वीडियो",""+topic+" जरूर देखें",""+topic+" की पूरी कहानी"];
+  if(style==="funny")titles=[""+topic+" देखकर हँसी नहीं रुकेगी",""+topic+" की मजेदार कहानी","हँसते-हँसते पेट दुख जाएगा! "+topic,""+topic+" का फनी वीडियो","ऐसा मजाक कभी नहीं देखा!"];
+  if(style==="curiosity")titles=["आखिर "+topic+" में क्या हुआ?","इस कहानी का अंत चौंका देगा!",""+topic+" का सच जानिए","आगे जो हुआ वह हैरान कर देगा","क्या आप इसका जवाब जानते हैं?"];
+  if(style==="simple")titles=[""+topic+" वीडियो",""+topic+" की कहानी",""+topic+" हिंदी में",""+topic+" का नया वीडियो",""+topic+" पूरी जानकारी"];
+ }else if(lang==="Hinglish"){
+  titles=[""+topic+" Ki Zabardast Story","Ye Video Miss Mat Karna! "+topic,"Amazing "+topic+" Video",""+topic+" Dekhkar Hairan Ho Jaoge","Best "+topic+" Moments"];
+  if(style==="funny")titles=[""+topic+" Ne Hasa Hasa Kar Pagal Kar Diya","Itni Funny Story! "+topic,""+topic+" Ki Comedy Dekho","Hansi Nahi Rukegi!","Funny Moments: "+topic];
+  if(style==="curiosity")titles=["Aakhir "+topic+" Mein Kya Hua?","End Tak Dekhna! "+topic,"Iska Sach Kya Hai? "+topic,"Aage Jo Hua...","Kya Aapko Pata Hai?"];
+  if(style==="simple")titles=[topic+" Video",topic+" Story",topic+" Explained",topic+" Full Video","Best "+topic+" Video"];
+ }else{
+  titles=["Best "+topic+" Video You Must Watch","Amazing "+topic+" Moments","Top "+topic+" Video","Watch This "+topic+" Video","The Best of "+topic];
+  if(style==="funny")titles=["Funniest "+topic+" Moments","This "+topic+" Video Is Hilarious","You Won't Stop Laughing!","Funny "+topic+" Story","Best Comedy Moments: "+topic];
+  if(style==="curiosity")titles=["What Happens Next in "+topic+"?","The Truth About "+topic,"You Won't Believe This Ending","Watch Until the End!","The Mystery of "+topic];
+  if(style==="simple")titles=[topic+" Video",topic+" Story Explained","Best "+topic+" Guide",""+topic+" Full Video",""+topic+" for Beginners"];
+ }
+ const tag=topic.toLowerCase().replace(/[^a-z0-9 ]/g,"").trim();
+ const words=tag.split(/\s+/).filter(Boolean);
+ const base=words.join("");
+ const hashtags=["#"+base,"#"+words.join(""),"#Shorts","#"+(isShort?"ShortVideo":"Video"),"#Entertainment","#Trending"];
+ const tags=[topic,topic+" video",topic+" shorts","best "+topic,"new "+topic,topic+" story","viral video","trending video","entertainment"];
+ const keywords=[topic,topic+" video",topic+" shorts","best "+topic,"latest "+topic,topic+" story",""+topic+" in english",""+topic+" explained"];
+ let description;
+ if(lang==="Hindi")description="देखिए "+topic+" से जुड़ा यह "+(isShort?"शॉर्ट वीडियो":"वीडियो")+"।\nइस वीडियो को अंत तक देखें और अपनी राय कमेंट में बताएं।\nवीडियो पसंद आए तो Like, Share और Subscribe करें।";
+ else if(lang==="Hinglish")description="Dekhiye "+topic+" se juda ye "+(isShort?"Shorts video":"video")+"!\nVideo ko end tak dekhein aur comments mein apni rai batayein.\nLike, Share aur Subscribe karein!";
+ else description="Watch this video about "+topic+"!\nWatch until the end and share your thoughts in the comments.\nLike, share and subscribe for more videos!";
+ const thumbs=lang==="Hindi"?["ये जरूर देखें!","आगे क्या हुआ?","कमाल की कहानी!"]:lang==="Hinglish"?["Must Watch!","Aage Kya Hua?","Zabardast!"]:["Must Watch!","What Happens Next?","Amazing Story!"];
+ return {
+  titles:titles.join("\n"),
+  hashtags:hashtags.join(" "),
+  tags:tags.join(", "),
+  keywords:keywords.join(", "),
+  description:description+"\n\n"+hashtags.join(" "),
+  thumbnail:thumbs.join("\n")
+ };
+}
 function generateSEO(){
  const topic=document.getElementById("topic").value.trim();
- const type=document.getElementById("type").value;
- const lang=document.getElementById("language").value;
-
- if(!topic){alert("Please enter your video topic first.");return;}
-
- const clean=topic.replace(/[<>]/g,"").trim();
- const short=type==="Shorts";
- let titles,description,thumbnail;
-
- if(lang==="Hindi"){
-  titles=[
-   clean+" की मजेदार कहानी 😍",
-   "आपने ऐसा वीडियो पहले नहीं देखा होगा! "+clean,
-   clean+" | जरूर देखें ❤️",
-   "कमाल का वीडियो! "+clean
-  ];
-  description="देखिए "+clean+" से जुड़ा यह "+(short?"शॉर्ट वीडियो":"वीडियो")+"।\nवीडियो पसंद आए तो Like, Share और Subscribe करें!\n\n#"+clean.replace(/\s+/g,"");
-  thumbnail=["ये जरूर देखो!","कमाल हो गया!","आगे क्या हुआ?"];
- }else if(lang==="Hinglish"){
-  titles=[
-   clean+" – Amazing Video 🔥",
-   "Ye Video Miss Mat Karna! "+clean,
-   clean+" Ki Zabardast Story",
-   "Must Watch! "+clean
-  ];
-  description="Enjoy this video about "+clean+"!\nVideo pasand aaye to Like, Share aur Subscribe karein.\n\n#"+clean.replace(/\s+/g,"");
-  thumbnail=["Must Watch!","Kya Baat Hai!","Amazing!"];
- }else{
-  titles=[
-   "Amazing "+clean+" You Must Watch!",
-   "The Best "+clean+" Video",
-   clean+" – Don't Miss This!",
-   "Unbelievable "+clean+" 🔥"
-  ];
-  description="Welcome to this video about "+clean+"!\nWatch till the end and share your thoughts in the comments.\nLike, share and subscribe for more videos!\n\n#"+clean.replace(/\s+/g,"");
-  thumbnail=["Watch Now!","Amazing!","Don't Miss!"];
- }
-
- const words=clean.toLowerCase().split(/\s+/).filter(Boolean);
- const tags=[clean,clean+" video",clean+" shorts","best "+clean,"new "+clean,"viral "+clean,"trending "+clean,"funny "+clean];
- const hashtags=["#"+clean.replace(/[^a-zA-Z0-9]/g,""),"#Shorts","#Trending","#ViralVideo","#"+(short?"YouTubeShorts":"Video")];
- const keywords=[clean,clean+" video",clean+" shorts","best "+clean,"new "+clean,"how to "+clean,"latest "+clean,"popular "+clean];
-
- document.getElementById("titles").textContent=titles.join("\n");
- document.getElementById("hashtags").textContent=hashtags.join(" ");
- document.getElementById("tags").textContent=tags.join(", ");
- document.getElementById("keywords").textContent=keywords.join(", ");
- document.getElementById("description").textContent=description;
- document.getElementById("thumbnail").textContent=thumbnail.join("\n");
+ if(!topic){notify("Please enter your video topic.");return}
+ currentData=makeIdeas(topic,document.getElementById("type").value,document.getElementById("language").value,document.getElementById("style").value);
+ renderResults();
+ saveHistory(topic,currentData);
  document.getElementById("results").style.display="block";
  document.getElementById("results").scrollIntoView({behavior:"smooth"});
 }
-
-function copyText(id){
- const value=document.getElementById(id).textContent;
- copyValue(value);
+function renderResults(){
+ const list=document.getElementById("resultList");
+ list.innerHTML="";
+ sections.forEach(([id,title])=>{
+  const box=document.createElement("div");box.className="result";
+  const head=document.createElement("div");head.className="result-head";
+  const h=document.createElement("h3");h.textContent=title;
+  const btn=document.createElement("button");btn.className="copy";btn.textContent="Copy";
+  btn.onclick=()=>copyValue(currentData[id]||"");
+  const out=document.createElement("div");out.className="output";out.textContent=currentData[id]||"";
+  head.append(h,btn);box.append(head,out);list.append(box);
+ });
 }
-
-function copyAll(){
- const ids=["titles","hashtags","tags","keywords","description","thumbnail"];
- const names=["TITLE IDEAS","HASHTAGS","VIDEO TAGS","KEYWORDS","DESCRIPTION","THUMBNAIL TEXT"];
- const all=ids.map((id,i)=>names[i]+"\n"+document.getElementById(id).textContent).join("\n\n");
- copyValue(all);
+function notify(msg){
+ const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";
+ setTimeout(()=>t.style.display="none",2200);
 }
-
 function copyValue(value){
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(value).then(()=>alert("Copied successfully!")).catch(()=>fallbackCopy(value));
- }else{
-  fallbackCopy(value);
- }
+ if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(value).then(()=>notify("Copied successfully!")).catch(()=>fallbackCopy(value));
+ }else fallbackCopy(value);
 }
-
 function fallbackCopy(value){
- const area=document.createElement("textarea");
- area.value=value;
- area.style.position="fixed";
- area.style.opacity="0";
- document.body.appendChild(area);
- area.select();
- try{
-  document.execCommand("copy");
-  alert("Copied successfully!");
- }catch(e){
-  alert("Copy failed. Please select and copy the text manually.");
- }
- area.remove();
+ const a=document.createElement("textarea");a.value=value;
+ a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();
+ try{document.execCommand("copy");notify("Copied successfully!")}catch(e){notify("Please copy manually")}
+ a.remove();
 }
+function copyAll(){
+ if(!Object.keys(currentData).length){notify("Generate SEO first.");return}
+ copyValue(sections.map(([id,title])=>title+"\n"+currentData[id]).join("\n\n"));
+}
+function downloadSEO(){
+ if(!Object.keys(currentData).length){notify("Generate SEO first.");return}
+ const content=sections.map(([id,title])=>title+"\n"+currentData[id]).join("\n\n");
+ const blob=new Blob([content],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");
+ a.href=url;a.download="TagTube-SEO-Report.txt";a.click();URL.revokeObjectURL(url);
+ notify("Download started!");
+}
+function clearResults(){
+ currentData={};document.getElementById("results").style.display="none";
+ document.getElementById("topic").value="";notify("Results cleared.");
+}
+function readHistory(){
+ try{return JSON.parse(localStorage.getItem("tagtube_final_history")||"[]")}catch(e){return []}
+}
+function saveHistory(topic,data){
+ let h=readHistory();h.unshift({topic,data,date:new Date().toLocaleString()});
+ localStorage.setItem("tagtube_final_history",JSON.stringify(h.slice(0,15)));showHistory();
+}
+function showHistory(){
+ const box=document.getElementById("history");const h=readHistory();box.innerHTML="";
+ if(!h.length){box.textContent="No saved history yet.";box.className="info";return}
+ h.forEach((item,index)=>{
+  const row=document.createElement("div");row.className="history-item";
+  const name=document.createElement("span");name.textContent=item.topic+" · "+item.date;
+  const btn=document.createElement("button");btn.textContent="Load";
+  btn.onclick=()=>{
+   currentData=item.data;renderResults();document.getElementById("results").style.display="block";
+   document.getElementById("topic").value=item.topic;
+   document.getElementById("results").scrollIntoView({behavior:"smooth"});
+  };
+  row.append(name,btn);box.append(row);
+ });
+}
+function clearHistory(){
+ if(confirm("Delete all saved history on this device?")){
+  localStorage.removeItem("tagtube_final_history");showHistory();notify("History cleared.");
+ }
+}
+showHistory();
 </script>
 </body>
 </html>
 
+  
