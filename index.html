@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TagTube Studio - Video SEO Tools</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#0f0f17;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+button,input,select{font:inherit}
+
+/* OPENING INTRO */
+#darkIntro{
+ position:fixed;
+ inset:0;
+ z-index:99999;
+ background:#11101b;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ transition:opacity .6s ease;
+}
+#darkIntro.hide{
+ opacity:0;
+ pointer-events:none;
+}
+.intro-logo{
+ display:flex;
+ align-items:center;
+ gap:16px;
+ padding:15px;
+}
+.intro-icon{
+ width:85px;
+ height:85px;
+ border-radius:23px;
+ background:linear-gradient(110deg,#8500ff,#ff168c);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+.intro-icon span{
+ width:0;
+ height:0;
+ border-top:21px solid transparent;
+ border-bottom:21px solid transparent;
+ border-left:32px solid #11101b;
+ margin-left:7px;
+}
+.intro-name{
+ color:#f7f5ff;
+ font-size:34px;
+ font-weight:900;
+}
+.intro-sub{
+ color:#b8b6c5;
+ font-size:15px;
+ letter-spacing:8px;
+ margin-top:5px;
+}
+
+/* MAIN WEBSITE */
+header{
+ background:#191725;
+ padding:18px;
+ border-bottom:1px solid #373047;
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+.brand-icon{
+ width:43px;
+ height:43px;
+ border-radius:12px;
+ background:linear-gradient(110deg,#8500ff,#ff168c);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#11101b;
+ font-size:23px;
+ font-weight:bold;
+}
+header h2{
+ margin:0;
+ font-size:21px;
+}
+header small{
+ color:#b5a9ca;
+}
+main{
+ max-width:850px;
+ margin:25px auto;
+ padding:15px;
+}
+.panel{
+ background:#1b1928;
+ border:1px solid #393248;
+ border-radius:15px;
+ padding:20px;
+ margin-bottom:18px;
+}
+h3{margin-top:0}
+label{
+ display:block;
+ color:#d4cde2;
+ margin:15px 0 7px;
+}
+input,select{
+ width:100%;
+ padding:14px;
+ border-radius:9px;
+ border:1px solid #514763;
+ background:#292536;
+ color:white;
+ font-size:16px;
+}
+button{
+ border:0;
+ border-radius:9px;
+ padding:12px 16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.generate,.copyall{
+ background:linear-gradient(100deg,#8500ff,#e400a8);
+ color:white;
+ width:100%;
+ margin-top:18px;
+}
+.copy{
+ background:#393248;
+ color:white;
+ margin-top:10px;
+}
+.result{
+ background:#242131;
+ border:1px solid #393248;
+ padding:15px;
+ border-radius:10px;
+ margin-top:13px;
+ overflow-wrap:anywhere;
+}
+.result h4{
+ color:#d68cff;
+ margin:0 0 10px;
+}
+.result p{
+ white-space:pre-wrap;
+ line-height:1.6;
+ margin:0;
+}
+footer{
+ text-align:center;
+ color:#9990aa;
+ padding:20px;
+ font-size:13px;
+}
+@media(max-width:420px){
+ .intro-icon{width:68px;height:68px}
+ .intro-name{font-size:25px}
+ .intro-sub{font-size:12px;letter-spacing:6px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- APP OPENING LOGO -->
+<div id="darkIntro">
+ <div class="intro-logo">
+  <div class="intro-icon"><span></span></div>
+  <div>
+   <div class="intro-name">DARKTUBE</div>
+   <div class="intro-sub">STUDIO</div>
+  </div>
+ </div>
+</div>
+
+<!-- WEBSITE HEADER -->
+<header>
+ <div class="brand-icon">▶</div>
+ <div>
+  <h2>TagTube Studio</h2>
+  <small>Video Tags • Hashtags • SEO Tools</small>
+ </div>
+</header>
+
+<main>
+
+<div class="panel">
+ <h3>🎬 Video SEO Generator</h3>
+
+ <label>Enter Your Video Topic</label>
+ <input id="topic" placeholder="Example: Funny Dog Comedy">
+
+ <label>Video Type</label>
+ <select id="type">
+  <option value="Shorts">YouTube Shorts</option>
+  <option value="Long Video">Long Video</option>
+ </select>
+
+ <label>Select Language</label>
+ <select id="lang">
+  <option value="English">English</option>
+  <option value="Hindi">Hindi</option>
+  <option value="Hinglish">Hinglish</option>
+ </select>
+
+ <button class="generate" onclick="generate()">
+  🚀 Generate SEO
+ </button>
+</div>
+
+<div class="panel" id="results" style="display:none">
+ <h3>📊 Your SEO Results</h3>
+ <div id="output"></div>
+ <button class="copyall" onclick="copyAll()">
+  📋 Copy All
+ </button>
+</div>
+
+</main>
+
+<footer>
+ TagTube Studio • Free Video SEO Tools
+</footer>
+
+<script>
+let generatedData=[];
+
+/* INTRO TIMER */
+window.addEventListener("load",function(){
+ setTimeout(function(){
+  const intro=document.getElementById("darkIntro");
+  if(intro){
+   intro.classList.add("hide");
+   setTimeout(function(){intro.remove()},600);
+  }
+ },2500);
+});
+
+/* GENERATE SEO */
+function generate(){
+ const topic=document.getElementById("topic").value.trim();
+ const type=document.getElementById("type").value;
+ const lang=document.getElementById("lang").value;
+
+ if(!topic){
+  alert("Please enter your video topic!");
+  return;
+ }
+
+ const clean=topic.replace(/[^\p{L}\p{N}\s]/gu,"").trim();
+ const words=clean.split(/\s+/).filter(Boolean);
+ const hashtagWords=words.join("");
+
+ let titles=[];
+
+ if(lang==="Hindi"){
+  titles=[
+   topic+" का मजेदार वीडियो 😂",
+   "देखिए "+topic+" का शानदार वीडियो!",
+   topic+" देखकर आप हँस पड़ेंगे!",
+   "आज का सबसे मजेदार "+topic,
+   topic+" | जरूर देखें!"
+  ];
+ }else if(lang==="Hinglish"){
+  titles=[
+   topic+" Ka Zabardast Video 😂",
+   "Ye "+topic+" Dekhkar Hasoge!",
+   "Must Watch "+topic+" Video!",
+   "Best "+topic+" Moments 🔥",
+   topic+" | Full Masti!"
+  ];
+ }else{
+  titles=[
+   "Best "+topic+" Video You Must Watch!",
+   "Funny "+topic+" Moments 😂",
+   "Top "+topic+" Video",
+   "Watch This Amazing "+topic+"!",
+   "The Best of "+topic+" 🔥"
+  ];
+ }
+
+ const hashtags=[
+  "#"+hashtagWords,
+  "#"+type.replace(/\s/g,""),
+  "#YouTube",
+  "#Entertainment",
+  "#Video"
+ ];
+
+ const tagList=[...new Set([
+  ...words,
+  clean,
+  clean+" video",
+  clean+" shorts",
+  "youtube video",
+  "viral video",
+  "trending video",
+  "entertainment"
+ ].map(x=>x.toLowerCase()))];
+
+ const keywords=[
+  clean,
+  clean+" video",
+  clean+" shorts",
+  "best "+clean,
+  clean+" in "+lang.toLowerCase()
+ ];
+
+ let description;
+
+ if(lang==="Hindi"){
+  description="देखिए "+topic+" का यह शानदार वीडियो!\nवीडियो पसंद आए तो Like, Share और Subscribe जरूर करें।\n\n"+hashtags.join(" ");
+ }else if(lang==="Hinglish"){
+  description="Dekho "+topic+" ka zabardast video!\nVideo pasand aaye to Like, Share aur Subscribe karo.\n\n"+hashtags.join(" ");
+ }else{
+  description="Watch this amazing video about "+topic+"!\nLike, Share and Subscribe for more videos.\n\n"+hashtags.join(" ");
+ }
+
+ const thumbnail=lang==="Hindi"
+  ?"इसे जरूर देखें!"
+  :lang==="Hinglish"
+  ?"Must Dekho!"
+  :"Must Watch!";
+
+ generatedData=[
+  ["TITLE IDEAS",titles.join("\n")],
+  ["HASHTAGS",hashtags.join(" ")],
+  ["YOUTUBE TAGS",tagList.join(", ")],
+  ["KEYWORDS",keywords.join(", ")],
+  ["DESCRIPTION",description],
+  ["THUMBNAIL TEXT",thumbnail]
+ ];
+
+ const output=document.getElementById("output");
+ output.innerHTML="";
+
+ generatedData.forEach(function(item){
+  const box=document.createElement("div");
+  box.className="result";
+
+  const heading=document.createElement("h4");
+  heading.textContent=item[0];
+
+  const para=document.createElement("p");
+  para.textContent=item[1];
+
+  const btn=document.createElement("button");
+  btn.className="copy";
+  btn.textContent="📋 Copy";
+  btn.onclick=function(){copyText(item[1])};
+
+  box.append(heading,para,btn);
+  output.appendChild(box);
+ });
+
+ document.getElementById("results").style.display="block";
+}
+
+function copyText(text){
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(text)
+   .then(()=>alert("Copied successfully!"))
+   .catch(()=>fallbackCopy(text));
+ }else{
+  fallbackCopy(text);
+ }
+}
+
+function fallbackCopy(text){
+ const area=document.createElement("textarea");
+ area.value=text;
+ document.body.appendChild(area);
+ area.select();
+ document.execCommand("copy");
+ area.remove();
+ alert("Copied!");
+}
+
+function copyAll(){
+ const all=generatedData.map(function(item){
+  return item[0]+"\n"+item[1];
+ }).join("\n\n");
+
+ copyText(all);
+}
+</script>
+
+</body>
+</html>
+
